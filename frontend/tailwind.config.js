@@ -1,0 +1,96 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+    darkMode: 'class',
+    content: [
+        './pages/**/*.{js,ts,jsx,tsx,mdx}',
+        './components/**/*.{js,ts,jsx,tsx,mdx}',
+        './styles/**/*.{css}',
+    ],
+    theme: {
+        extend: {
+            colors: {
+                primary: {
+                    50: '#fff1f0',
+                    100: '#ffe1df',
+                    200: '#ffc9c5',
+                    300: '#ffa59f',
+                    400: '#ff766e',
+                    500: '#ff5c57',
+                    600: '#ed403a',
+                    700: '#c7322e',
+                    800: '#a42c29',
+                    900: '#882927',
+                    950: '#4a1110',
+                },
+                accent: {
+                    50: '#ecfdfe',
+                    100: '#d0f8fb',
+                    200: '#a6f1f6',
+                    300: '#6ae5ee',
+                    400: '#34c4cf',
+                    500: '#19a9b6',
+                    600: '#158897',
+                    700: '#166e7b',
+                    800: '#1a5a65',
+                    900: '#1a4b56',
+                    950: '#0b323b',
+                },
+                branding: {
+                    50: '#f1f8fb',
+                    100: '#dfedf4',
+                    200: '#c2dee9',
+                    300: '#96c7db',
+                    400: '#63a9c7',
+                    500: '#5c9db6',
+                    600: '#3e7f99',
+                    700: '#33677e',
+                    800: '#2e5669',
+                    900: '#2b4959',
+                    950: '#1a303d',
+                },
+                dark: {
+                    50: '#f8fafc',
+                    100: '#f1f5f9',
+                    200: '#e2e8f0',
+                    300: '#cbd5e1',
+                    400: '#94a3b8',
+                    500: '#64748b',
+                    600: '#475569',
+                    700: '#334155',
+                    800: '#1e293b',
+                    900: '#0f172a',
+                    950: '#020617',
+                },
+            },
+            fontFamily: {
+                sans: ['Inter', 'system-ui', 'sans-serif'],
+                display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            },
+            backgroundImage: {
+                'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                'hero-pattern': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff5c57' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+            },
+            animation: {
+                'fade-in': 'fadeIn 0.5s ease-in-out',
+                'slide-up': 'slideUp 0.5s ease-out',
+                'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+                fadeIn: {
+                    '0%': { opacity: '0' },
+                    '100%': { opacity: '1' },
+                },
+                slideUp: {
+                    '0%': { transform: 'translateY(20px)', opacity: '0' },
+                    '100%': { transform: 'translateY(0)', opacity: '1' },
+                },
+            },
+            boxShadow: {
+                'card': '0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04)',
+                'card-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                'glow': '0 0 20px rgba(255, 92, 87, 0.3)',
+            },
+        },
+    },
+    plugins: [],
+}

@@ -1,0 +1,62 @@
+62:        <div className="min-h-screen flex flex-col pt-20">
+74:                    <div className="blob bg-primary-200 w-[600px] h-[600px] top-[-100px] left-[-200px]" />
+75:                    <div className="blob bg-accent-200 w-[400px] h-[400px] bottom-[-50px] right-[-100px]" />
+77:                    <div className="container-app relative z-10">
+78:                        <div className="flex flex-col md:flex-row items-center gap-12 md:gap-8">
+81:                            <div className="flex-1 text-center md:text-left">
+145:                                        <div key={s.label}>
+162:                                <div className="absolute w-[340px] h-[340px] md:w-[420px] md:h-[420px] rounded-full bg-gradient-to-br from-primary-100 to-accent-100 shadow-inner" />
+187:                                        <div className="min-w-0">
+202:                                    <div>
+216:                        <div className="container-app mb-12">
+217:                            <div className="flex flex-col md:flex-row justify-between items-end gap-6">
+218:                                <div>
+228:                        <div className="relative">
+230:                            <div className="flex gap-6 overflow-x-auto no-scrollbar py-4 px-4 md:px-10 snap-x">
+232:                                    <div key={p.id} className="min-w-[300px] md:min-w-[350px] snap-start">
+239:                                <div className="flex gap-6 overflow-x-auto no-scrollbar py-4 px-4 md:px-10 snap-x md:ml-20">
+241:                                        <div key={p.id} className="min-w-[300px] md:min-w-[350px] snap-start">
+253:                    <div className="container-app">
+254:                        <div className="flex flex-col lg:flex-row items-center gap-16">
+255:                            <div className="flex-1 relative order-2 lg:order-1">
+256:                                <div className="absolute inset-0 bg-primary-500/10 blur-[100px] rounded-full"></div>
+263:                            <div className="flex-1 order-1 lg:order-2 text-center lg:text-left">
+278:                    <div className="container-app">
+279:                        <div className="bg-white dark:bg-dark-900 rounded-[3rem] p-12 md:p-20 shadow-xl border border-dark-100 dark:border-dark-800 flex flex-col md:flex-row items-center gap-12">
+280:                            <div className="flex-1">
+281:                                <div className="inline-block px-4 py-2 rounded-xl bg-indigo-100 text-indigo-600 font-bold text-sm mb-6">PARTENARIAT EXCLUSIF</div>
+290:                            <div className="w-full md:w-1/3 text-center">
+292:                                <div className="font-display font-bold text-2xl text-dark-400">GestionPro.be</div>
+300:                    <div className="container-app text-center">
+302:                        <div className="grid md:grid-cols-3 gap-12">
+308:                                <div key={i} className="relative">
+309:                                    <div className="text-8xl font-display font-black text-dark-100 dark:text-dark-800 absolute -top-10 left-1/2 -translate-x-1/2 z-0">{s.step}</div>
+310:                                    <div className="relative z-10">
+323:                        <div className="container-app mb-12">
+324:                            <div className="flex flex-col md:flex-row justify-between items-end gap-6">
+325:                                <div>
+335:                        <div className="flex gap-6 overflow-x-auto no-scrollbar py-8 px-4 md:px-10 snap-x">
+337:                                <div key={talent.id} className="min-w-[280px] md:min-w-[320px] snap-start">
+349:                    <div className="container-app">
+352:                        <div className="relative group px-0 md:px-4">
+375:                                        <div>
+376:                                            <div className="flex items-center gap-4 mb-6">
+378:                                                <div>
+385:                                        <div className="flex gap-1 text-yellow-400"><FiStar /><FiStar /><FiStar /><FiStar /><FiStar /></div>
+391:                            <div className="flex justify-center gap-2 mt-4">
+393:                                    <div 
+405:                    <div className="container-app flex flex-col lg:flex-row items-center gap-20">
+406:                        <div className="flex-1">
+412:                            <div className="grid grid-cols-2 gap-8 mb-10">
+413:                                <div className="flex items-center gap-4 text-dark-900 dark:text-white font-bold text-lg">
+416:                                <div className="flex items-center gap-4 text-dark-900 dark:text-white font-bold text-lg">
+422:                        <div className="flex-1 w-full h-[400px] bg-dark-100 dark:bg-dark-900 rounded-[3rem] overflow-hidden relative group">
+430:                    <div className="container-app">
+431:                        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 text-center md:text-left">
+432:                            <div>
+441:                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+454:                                    <div className="p-6 flex-1 flex flex-col">
+455:                                        <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary-500 mb-3">
+476:                    <div className="blob bg-primary-600/20 w-[600px] h-[600px] -bottom-1/2 -right-1/4"></div>
+477:                    <div className="container-app relative z-10 text-center py-20">
+480:                        <div className="flex flex-col sm:flex-row gap-6 justify-center">

@@ -1,0 +1,58 @@
+148:                                        </div>
+151:                            </div>
+190:                                        </div>
+205:                                    </div>
+209:                        </div>
+210:                    </div>
+221:                                </div>
+225:                            </div>
+226:                        </div>
+234:                                    </div>
+236:                            </div>
+243:                                        </div>
+245:                                </div>
+247:                        </div>
+256:                                <div className="absolute inset-0 bg-primary-500/10 blur-[100px] rounded-full"></div>
+262:                            </div>
+271:                            </div>
+272:                        </div>
+273:                    </div>
+281:                                <div className="inline-block px-4 py-2 rounded-xl bg-indigo-100 text-indigo-600 font-bold text-sm mb-6">PARTENARIAT EXCLUSIF</div>
+289:                            </div>
+292:                                <div className="font-display font-bold text-2xl text-dark-400">GestionPro.be</div>
+293:                            </div>
+294:                        </div>
+295:                    </div>
+309:                                    <div className="text-8xl font-display font-black text-dark-100 dark:text-dark-800 absolute -top-10 left-1/2 -translate-x-1/2 z-0">{s.step}</div>
+313:                                    </div>
+314:                                </div>
+316:                        </div>
+318:                    </div>
+328:                                </div>
+332:                            </div>
+333:                        </div>
+339:                                </div>
+341:                        </div>
+381:                                                </div>
+382:                                            </div>
+384:                                        </div>
+385:                                        <div className="flex gap-1 text-yellow-400"><FiStar /><FiStar /><FiStar /><FiStar /><FiStar /></div>
+398:                            </div>
+399:                        </div>
+400:                    </div>
+415:                                </div>
+418:                                </div>
+419:                            </div>
+421:                        </div>
+424:                        </div>
+425:                    </div>
+435:                            </div>
+439:                        </div>
+457:                                        </div>
+467:                                    </div>
+470:                        </div>
+471:                    </div>
+476:                    <div className="blob bg-primary-600/20 w-[600px] h-[600px] -bottom-1/2 -right-1/4"></div>
+483:                        </div>
+484:                    </div>
+489:        </div>

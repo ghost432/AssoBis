@@ -1,0 +1,250 @@
+     1	import { useState, useEffect, useRef } from 'react';
+     2	import Head from 'next/head';
+     3	import Link from 'next/link';
+     4	import { motion } from 'framer-motion';
+     5	import { FiArrowRight, FiCheckCircle, FiTarget, FiZap, FiUsers, FiStar, FiHeart, FiShield, FiBriefcase, FiCalendar } from 'react-icons/fi';
+     6	import { useAuth } from '../context/AuthContext';
+     7	import Header from '../components/Header';
+     8	import Footer from '../components/Footer';
+     9	import CardTalent from '../components/CardTalent';
+    10	import CardProjet from '../components/CardProjet';
+    11	import api from '../lib/api';
+    12	
+    13	export default function Home() {
+    14	    const { user } = useAuth();
+    15	    const [articles, setArticles] = useState([]);
+    16	    const [featuredTalents, setFeaturedTalents] = useState([]);
+    17	    const [topProjects, setTopProjects] = useState([]);
+    18	    const [activeIndex, setActiveIndex] = useState(0);
+    19	    const scrollRef = useRef(null);
+    20	
+    21	    useEffect(() => {
+    22	        api.get('/api/blog?limit=4')
+    23	            .then(res => setArticles(res.data.articles || []))
+    24	            .catch(err => console.error('Erreur chargement articles home:', err));
+    25	        
+    26	        // Fetch featured talents
+    27	        api.get('/api/users?type=associe&limit=10')
+    28	            .then(res => setFeaturedTalents(res.data.users || []))
+    29	            .catch(err => console.error('Erreur chargement talents home:', err));
+    30	
+    31	        // Fetch top projects
+    32	        api.get('/api/projects?mis_en_avant=true&limit=10')
+    33	            .then(res => setTopProjects(res.data.projets || []))
+    34	            .catch(err => console.error('Erreur chargement projets home:', err));
+    35	    }, []);
+    36	
+    37	    useEffect(() => {
+    38	        const interval = setInterval(() => {
+    39	            if (scrollRef.current) {
+    40	                const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+    41	                const maxScroll = scrollWidth - clientWidth;
+    42	                if (scrollLeft >= maxScroll - 50) {
+    43	                    scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    44	                } else {
+    45	                    const cardWidth = scrollRef.current.querySelector('div').offsetWidth + 24;
+    46	                    scrollRef.current.scrollBy({ left: cardWidth, behavior: 'smooth' });
+    47	                }
+    48	            }
+    49	        }, 5000);
+    50	        return () => clearInterval(interval);
+    51	    }, []);
+    52	
+    53	    const handleScroll = () => {
+    54	        if (scrollRef.current) {
+    55	            const { scrollLeft, clientWidth } = scrollRef.current;
+    56	            const index = Math.round(scrollLeft / clientWidth);
+    57	            setActiveIndex(index);
+    58	        }
+    59	    };
+    60	
+    61	    return (
+    62	        <div className="min-h-screen flex flex-col pt-20">
+    63	            <Head>
+    64	                <title>Assobis | Trouvez votre associé ou projet en Belgique</title>
+    65	                <meta name="description" content="Plateforme belge de mise en relation entre porteurs de projets et talents / associés." />
+    66	            </Head>
+    67	
+    68	            <Header />
+    69	
+    70	            <main className="flex-1">
+    71	                {/* Hero Section */}
+    72	                <section className="relative overflow-hidden bg-white pt-12 pb-20 md:pt-20 md:pb-28">
+    73	                    {/* Blobs de fond */}
+    74	                    <div className="blob bg-primary-200 w-[600px] h-[600px] top-[-100px] left-[-200px]" />
+    75	                    <div className="blob bg-accent-200 w-[400px] h-[400px] bottom-[-50px] right-[-100px]" />
+    76	
+    77	                    <div className="container-app relative z-10">
+    78	                        <div className="flex flex-col md:flex-row items-center gap-12 md:gap-8">
+    79	
+    80	                            {/* --- Colonne gauche : Texte --- */}
+    81	                            <div className="flex-1 text-center md:text-left">
+    82	                                <motion.div
+    83	                                    initial={{ opacity: 0, scale: 0.9 }}
+    84	                                    animate={{ opacity: 1, scale: 1 }}
+    85	                                    transition={{ duration: 0.5 }}
+    86	                                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-50 text-primary-600 font-semibold mb-6 border border-primary-100"
+    87	                                >
+    88	                                    <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse"></span>
+    89	                                    Top 1 en Belgique
+    90	                                </motion.div>
+    91	
+    92	                                <motion.h1
+    93	                                    initial={{ opacity: 0, y: 20 }}
+    94	                                    animate={{ opacity: 1, y: 0 }}
+    95	                                    transition={{ duration: 0.5, delay: 0.1 }}
+    96	                                    className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-dark-950 tracking-tight leading-tight mb-6"
+    97	                                >
+    98	                                    L'équipe fondatrice<br />
+    99	                                    <span className="gradient-text">fait toute la différence.</span>
+   100	                                </motion.h1>
+   101	
+   102	                                <motion.p
+   103	                                    initial={{ opacity: 0, y: 20 }}
+   104	                                    animate={{ opacity: 1, y: 0 }}
+   105	                                    transition={{ duration: 0.5, delay: 0.2 }}
+   106	                                    className="text-lg md:text-xl text-dark-500 mb-10 max-w-xl text-balance"
+   107	                                >
+   108	                                    Assobis est le réseau belge n°1 pour trouver votre co-fondateur technique, votre associé idéal ou le projet de vos rêves.
+   109	                                </motion.p>
+   110	
+   111	                                <motion.div
+   112	                                    initial={{ opacity: 0, y: 20 }}
+   113	                                    animate={{ opacity: 1, y: 0 }}
+   114	                                    transition={{ duration: 0.5, delay: 0.3 }}
+   115	                                    className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
+   116	                                >
+   117	                                    {user ? (
+   118	                                        <Link href="/dashboard" className="btn-primary justify-center text-lg px-8 h-14 w-full sm:w-auto">
+   119	                                            Aller au Tableau de bord
+   120	                                        </Link>
+   121	                                    ) : (
+   122	                                        <>
+   123	                                            <Link href="/inscription-associe" className="btn-primary justify-center text-lg px-8 h-14">
+   124	                                                Rejoindre un Associé
+   125	                                            </Link>
+   126	                                            <Link href="/inscription-porteur" className="btn-secondary justify-center text-lg px-8 h-14 bg-white/50 backdrop-blur-sm">
+   127	                                                Publier un Projet
+   128	                                            </Link>
+   129	                                        </>
+   130	                                    )}
+   131	                                </motion.div>
+   132	
+   133	                                {/* Stats */}
+   134	                                <motion.div
+   135	                                    initial={{ opacity: 0, y: 20 }}
+   136	                                    animate={{ opacity: 1, y: 0 }}
+   137	                                    transition={{ duration: 0.5, delay: 0.45 }}
+   138	                                    className="flex gap-8 mt-12 justify-center md:justify-start"
+   139	                                >
+   140	                                    {[
+   141	                                        { value: '2 400+', label: 'Membres actifs' },
+   142	                                        { value: '340+', label: 'Projets lancés' },
+   143	                                        { value: '98%', label: 'Satisfaction' },
+   144	                                    ].map((s) => (
+   145	                                        <div key={s.label}>
+   146	                                            <p className="text-2xl font-extrabold text-dark-900">{s.value}</p>
+   147	                                            <p className="text-xs text-dark-400 font-medium mt-0.5">{s.label}</p>
+   148	                                        </div>
+   149	                                    ))}
+   150	                                </motion.div>
+   151	                            </div>
+   152	
+   153	                            {/* --- Colonne droite : Visuel --- */}
+   154	                            <motion.div
+   155	                                initial={{ opacity: 0, x: 40 }}
+   156	                                animate={{ opacity: 1, x: 0 }}
+   157	                                transition={{ duration: 0.6, delay: 0.2 }}
+   158	                                className="flex-1 relative flex items-center justify-center"
+   159	                                style={{ minHeight: '480px' }}
+   160	                            >
+   161	                                {/* Cercle décoratif derrière */}
+   162	                                <div className="absolute w-[340px] h-[340px] md:w-[420px] md:h-[420px] rounded-full bg-gradient-to-br from-primary-100 to-accent-100 shadow-inner" />
+   163	
+   164	                                {/* Image centrale entrepreneur */}
+   165	                                <img
+   166	                                    src="/hero_entrepreneur.png"
+   167	                                    alt="Entrepreneur Assobis"
+   168	                                    className="relative z-10 w-[280px] md:w-[360px] object-contain drop-shadow-2xl select-none"
+   169	                                />
+   170	
+   171	                                {/* Avatars flottants */}
+   172	                                {[
+   173	                                    { src: '/avatar1.png', name: 'Sophie D.', role: 'Développeuse', top: '4%', left: '-4%', delay: 0.5 },
+   174	                                    { src: '/avatar2.png', name: 'Marc L.', role: 'Investisseur', top: '8%', right: '-4%', delay: 0.65 },
+   175	                                    { src: '/avatar3.png', name: 'Rami K.', role: 'Dev Fullstack', bottom: '18%', left: '-6%', delay: 0.8 },
+   176	                                    { src: '/avatar4.png', name: 'Clara M.', role: 'Designer', bottom: '6%', right: '-4%', delay: 0.7 },
+   177	                                ].map((av, i) => (
+   178	                                    <motion.div
+   179	                                        key={i}
+   180	                                        initial={{ opacity: 0, scale: 0.7 }}
+   181	                                        animate={{ opacity: 1, scale: 1 }}
+   182	                                        transition={{ duration: 0.5, delay: av.delay }}
+   183	                                        className="absolute z-20 flex items-center gap-2 bg-white/90 backdrop-blur-sm border border-dark-100 rounded-2xl px-3 py-2 shadow-lg"
+   184	                                        style={{ top: av.top, right: av.right, bottom: av.bottom, left: av.left }}
+   185	                                    >
+   186	                                        <img src={av.src} alt={av.name} className="w-10 h-10 rounded-full object-cover border-2 border-primary-200 shrink-0" />
+   187	                                        <div className="min-w-0">
+   188	                                            <p className="text-xs font-bold text-dark-900 leading-tight whitespace-nowrap">{av.name}</p>
+   189	                                            <p className="text-[10px] text-dark-400 leading-tight whitespace-nowrap">{av.role}</p>
+   190	                                        </div>
+   191	                                    </motion.div>
+   192	                                ))}
+   193	
+   194	                                {/* Badge "Match !" en bas au centre */}
+   195	                                <motion.div
+   196	                                    initial={{ opacity: 0, y: 20 }}
+   197	                                    animate={{ opacity: 1, y: 0 }}
+   198	                                    transition={{ duration: 0.5, delay: 0.9 }}
+   199	                                    className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-primary-600 text-white rounded-2xl px-4 py-2.5 shadow-glow"
+   200	                                >
+   201	                                    <span className="text-lg">🎉</span>
+   202	                                    <div>
+   203	                                        <p className="text-xs font-bold leading-tight">Nouveau match !</p>
+   204	                                        <p className="text-[10px] opacity-75 leading-tight">Thomas &amp; Sarah viennent de se connecter</p>
+   205	                                    </div>
+   206	                                </motion.div>
+   207	                            </motion.div>
+   208	
+   209	                        </div>
+   210	                    </div>
+   211	                </section>
+   212	
+   213	                {/* Top Projects Slider Section */}
+   214	                {topProjects.length > 0 && (
+   215	                    <section className="py-24 bg-dark-50/50 dark:bg-dark-900/10 overflow-hidden">
+   216	                        <div className="container-app mb-12">
+   217	                            <div className="flex flex-col md:flex-row justify-between items-end gap-6">
+   218	                                <div>
+   219	                                    <h2 className="text-3xl md:text-5xl font-display font-bold mb-4 italic">Projets <span className="text-primary-600 text-glow">à la Une</span></h2>
+   220	                                    <p className="text-dark-500 max-w-xl">Les pépites de la communauté prêtes à décoller.</p>
+   221	                                </div>
+   222	                                <Link href="/projets/top" className="btn-secondary group flex items-center gap-3">
+   223	                                    Voir tous les tops <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+   224	                                </Link>
+   225	                            </div>
+   226	                        </div>
+   227	
+   228	                        <div className="relative">
+   229	                            {/* Row 1 */}
+   230	                            <div className="flex gap-6 overflow-x-auto no-scrollbar py-4 px-4 md:px-10 snap-x">
+   231	                                {topProjects.slice(0, 5).map((p, i) => (
+   232	                                    <div key={p.id} className="min-w-[300px] md:min-w-[350px] snap-start">
+   233	                                        <CardProjet projet={p} isTop={true} />
+   234	                                    </div>
+   235	                                ))}
+   236	                            </div>
+   237	                            {/* Row 2 */}
+   238	                            {topProjects.length > 5 && (
+   239	                                <div className="flex gap-6 overflow-x-auto no-scrollbar py-4 px-4 md:px-10 snap-x md:ml-20">
+   240	                                    {topProjects.slice(5, 10).map((p, i) => (
+   241	                                        <div key={p.id} className="min-w-[300px] md:min-w-[350px] snap-start">
+   242	                                            <CardProjet projet={p} isTop={true} />
+   243	                                        </div>
+   244	                                    ))}
+   245	                                </div>
+   246	                            )}
+   247	                        </div>
+   248	                    </section>
+   249	                )}
+   250	
